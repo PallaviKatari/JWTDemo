@@ -23,14 +23,15 @@ namespace JWTDemo.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register(UserDto dto)
         {
-            var exists = await _db.Users.AnyAsync(u => u.Email == dto.Email);
+            var exists = await _db.Users.AnyAsync(u => u.Email == dto.Email); //jane@mailinator.com
 
             if (exists)
                 return BadRequest("User already exists");
 
+            //jane@mailinator.com
             var user = new User
             {
-                Email = dto.Email,
+                Email = dto.Email, // Manually I am mapping my DTO properties with DB properties
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password)
             };
 

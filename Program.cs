@@ -52,6 +52,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
+//Register the TokenService in the DI Container
 builder.Services.AddScoped<TokenService>();
 //You can generate a secure key using PowerShell:
 //[convert]::ToBase64String((1..32 | ForEach - Object { Get - Random - Max 256}))
@@ -78,7 +79,17 @@ builder.Services.AddAuthentication("Bearer")
 
 builder.Services.AddAuthorization();
 
+//Cross-Origin Resource Sharing - ACCESS THE API IN VARIOUS APPLICATIONS
+//If I do not add the Cors policy and if any FrontEnd application tries to access my endpoint it will lead to CORS error
+//Register the CORS service in my DI container
+builder.Services.AddCors(c => {
+    c.AddPolicy("AllowOrigin", options => options.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+});
+
 var app = builder.Build();
+
+//I am adding my CORS Built-in Middleware to my HTTP Pipeline
+app.UseCors(options => options.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
 
 // Enable Swagger ALWAYS (dev + production)
 app.UseSwagger();

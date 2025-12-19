@@ -8,6 +8,7 @@ namespace JWTDemo.Services
 {
     public class TokenService
     {
+        //Access the environments
         private readonly IConfiguration _config;
 
 
@@ -16,7 +17,7 @@ namespace JWTDemo.Services
             _config = config;
         }
 
-
+        // 1, john@mailinator.com , 123456
         public string GenerateJwtToken(User user)
         {
             var jwtKey = Environment.GetEnvironmentVariable("JWT_KEY")!;
@@ -26,7 +27,6 @@ namespace JWTDemo.Services
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
 
             var claims = new[]
             {
