@@ -1,0 +1,35 @@
+﻿1.Add the dependencies to your project:
+- Bcrypt library for password hashing
+- JWT library for token generation
+- Swagger library for API documentation
+- Dotenv library for environment variable management
+2.Create a User model with fields for username, email, and hashed password.
+3.Set up a database connection using an ORM or database client of your choice.
+4.Create TokenService for generating and verifying JWT tokens:
+5.Create a registration endpoint in AuthController:
+- Accept username, email, and password from the request body.
+- Hash the password using Bcrypt before storing it in the database.
+- Save the new user to the database.
+5.Create a login endpoint in AuthController:
+- Accept email and password from the request body.
+- Retrieve the user from the database using the provided email.
+- Compare the provided password with the stored hashed password using Bcrypt.
+- If the passwords match, generate a JWT token and return it in the response.
+6.Protect certain endpoints by requiring a valid JWT token in the request headers in ProductsController using [Authorize] attribute:
+7.Set up Swagger for API documentation:
+- Define the API endpoints, request parameters, and response formats in the Swagger configuration.
+- Serve the Swagger UI at a specific route (e.g., /api-docs).
+- Add the necessary annotations to your controllers and models to enhance the Swagger documentation 
+for generate the Authorize button in Swagger UI to allow users to input their JWT token for authenticated requests.
+8.Load environment variables from a .env file using the Dotenv library:
+- Store sensitive information like database connection strings and JWT secret keys in the .env file
+9.Configure the JWT settings in Program.cs
+10.CORS Configuration in Program.cs
+- Register CORS policy to allow requests from specific origins
+- Apply the CORS policy to the application in the middleware pipeline
+11.Test the authentication flow:
+- Register a new user using the registration endpoint.
+- Log in with the registered user's credentials to receive a JWT token.
+- Use the received JWT token to access protected endpoints in ProductsController by pasting it in the Authorization header of the request,
+which is available through the Authorize button in Swagger UI.
+

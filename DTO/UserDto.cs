@@ -7,7 +7,7 @@ namespace JWTDemo.DTO
         [Required, EmailAddress]
         public string Email { get; set; }
 
-        [Required, MinLength(6)]
+        [Required, MinLength(6), MaxLength(20)]
         public string Password { get; set; }
     }
 }

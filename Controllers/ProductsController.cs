@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace JWTDemo.Controllers
 {
+    // Authenticated users can access these endpoints
     [Authorize]
     [ApiController]
     [Route("api/[controller]")]

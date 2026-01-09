@@ -14,6 +14,8 @@ namespace JWTDemo.Controllers
         private readonly AppDbContext _db;
         private readonly TokenService _tokenService;
 
+        // Dependency Injection
+        // Inject AppDbContext and TokenService
         public AuthController(AppDbContext db, TokenService tokenService)
         {
             _db = db;
@@ -23,12 +25,13 @@ namespace JWTDemo.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register(UserDto dto)
         {
-            var exists = await _db.Users.AnyAsync(u => u.Email == dto.Email); //jane@mailinator.com
+            var exists = await _db.Users.AnyAsync(u => u.Email == dto.Email); //john@mailinator.com
 
             if (exists)
                 return BadRequest("User already exists");
 
-            //jane@mailinator.com
+            //john@mailinator.com
+            // Manually mapping DTO to Entity
             var user = new User
             {
                 Email = dto.Email, // Manually I am mapping my DTO properties with DB properties
@@ -49,26 +52,26 @@ namespace JWTDemo.Controllers
             if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
                 return Unauthorized("Invalid credentials");
 
-            var token = _tokenService.GenerateJwtToken(user);
+            var token = _tokenService.GenerateJwtToken(user); // john@mailinator.com,John@123
 
             return Ok(new { token });
         }
 
         // Simple in-memory blacklist
-        public static List<string> BlacklistedTokens = new();
+        //public static List<string> BlacklistedTokens = new();
 
-        [Authorize]
-        [ValidateAntiForgeryToken]
-        [HttpPost("logout")]
-        public IActionResult Logout()
-        {
-            var token = HttpContext.Request.Headers["Authorization"]
-                        .ToString()
-                        .Replace("Bearer ", "");
+        //[Authorize]
+        //[ValidateAntiForgeryToken]
+        //[HttpPost("logout")]
+        //public IActionResult Logout()
+        //{
+        //    var token = HttpContext.Request.Headers["Authorization"]
+        //                .ToString()
+        //                .Replace("Bearer ", "");
 
-            BlacklistedTokens.Add(token);
+        //    BlacklistedTokens.Add(token);
 
-            return Ok("Logged out");
-        }
+        //    return Ok("Logged out");
+        //}
     }
 }

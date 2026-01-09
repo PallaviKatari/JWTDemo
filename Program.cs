@@ -7,7 +7,8 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 
-Env.Load();
+// Load environment variables from .env file
+Env.Load(); 
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -82,6 +83,12 @@ builder.Services.AddAuthorization();
 //Cross-Origin Resource Sharing - ACCESS THE API IN VARIOUS APPLICATIONS
 //If I do not add the Cors policy and if any FrontEnd application tries to access my endpoint it will lead to CORS error
 //Register the CORS service in my DI container
+//If I have a Frontend application in Angular or React or Vue.js or Blazor WebAssembly or any other technology
+//and if that application tries to access my API endpoints, it will lead to CORS error
+//So, to avoid that CORS error, I am adding the CORS service in my DI container
+//Specific Origins can also be added instead of AllowAnyOrigin()
+//AllowAnyMethod() - GET, POST, PUT, DELETE, PATCH, etc.
+//AllowOrigin for specific origins can also be added using WithOrigins("http://example.com")
 builder.Services.AddCors(c => {
     c.AddPolicy("AllowOrigin", options => options.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
 });
